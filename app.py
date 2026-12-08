@@ -98,22 +98,14 @@ with st.sidebar:
 # 5. MAIN HEADER
 # ==========================================
 
-st.markdown("""  
+st.markdown("""
 <div class="main-header">
-
- <h1>💧 AquaSense</h1>
-
- <h2>Water Quality Prediction System</h2>
-
-     <p>
-            Intelligent Machine Learning Based
-            Water Potability Analysis
-    </p>
-
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+    <h1>💧 AquaSense</h1>
+    <h2>Water Quality Prediction System</h2>
+    <p>Intelligent Machine Learning Based<br>
+    Water Potability Analysis</p>
+</div>
+""", unsafe_allow_html=True)
 
 # ==========================================
 # 6. DASHBOARD
