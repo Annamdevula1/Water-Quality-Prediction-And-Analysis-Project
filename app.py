@@ -34,27 +34,64 @@ load_css()
 
 @st.cache_resource
 def load_models():
-
-    models = {
+    return {
         "Decision Tree": joblib.load("decision_tree_model.pkl"),
         "Random Forest": joblib.load("random_forest_model.pkl"),
         "Logistic Regression": joblib.load("logistic_regression_model.pkl")
     }
 
-    return models
-
-
 try:
     models = load_models()
     model_loaded = True
-
 except Exception as e:
     models = {}
     model_loaded = False
     model_error = str(e)
 
 # ==========================================
-# 4. SIDEBAR NAVIGATION
+# 4. REUSABLE ML MODEL CARDS
+# ==========================================
+
+def show_model_cards():
+
+    col1, col2, col3 = st.columns(3)
+
+    model_cards = [
+        (col1, "🌳", "Decision Tree"),
+        (col2, "🌲", "Random Forest"),
+        (col3, "📈", "Logistic Regression")
+    ]
+
+    for col, emoji, name in model_cards:
+        with col:
+            st.markdown(
+                f"""
+                <div style="
+                    background: linear-gradient(135deg, #102d46, #16466b);
+                    padding: 25px 12px;
+                    border: 1px solid #38bdf8;
+                    border-radius: 15px;
+                    text-align: center;
+                    min-height: 95px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                ">
+                    <h3 style="
+                        color: #7dd3fc;
+                        font-size: 21px;
+                        font-weight: 800;
+                        margin: 0;
+                    ">
+                        {emoji} {name}
+                    </h3>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+# ==========================================
+# 5. SIDEBAR NAVIGATION
 # ==========================================
 
 with st.sidebar:
@@ -85,30 +122,33 @@ with st.sidebar:
     st.divider()
 
     st.markdown("### Project Information")
-
     st.write("**Domain:** Machine Learning")
     st.write("**Project:** Water Quality Prediction")
     st.write("**Algorithms:** 3")
 
     st.divider()
-
     st.caption("Intelligent Water Analysis")
 
 # ==========================================
-# 5. MAIN HEADER
+# 6. MAIN HEADER
 # ==========================================
 
-st.markdown("""
-<div class="main-header">
-    <h1>💧 AquaSense</h1>
-    <h2>Water Quality Prediction System</h2>
-    <p>Intelligent Machine Learning Based<br>
-    Water Potability Analysis</p>
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    """
+    <div class="main-header">
+        <h1>💧 AquaSense</h1>
+        <h2>Water Quality Prediction System</h2>
+        <p>
+            Intelligent Machine Learning Based<br>
+            Water Potability Analysis
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 # ==========================================
-# 6. DASHBOARD
+# 7. DASHBOARD
 # ==========================================
 
 if page == "Dashboard":
@@ -123,7 +163,6 @@ if page == "Dashboard":
     col1, col2, col3 = st.columns(3)
 
     with col1:
-
         st.markdown(
             """
             <div class="info-card">
@@ -135,7 +174,6 @@ if page == "Dashboard":
         )
 
     with col2:
-
         st.markdown(
             """
             <div class="info-card">
@@ -147,7 +185,6 @@ if page == "Dashboard":
         )
 
     with col3:
-
         st.markdown(
             """
             <div class="info-card">
@@ -159,17 +196,7 @@ if page == "Dashboard":
         )
 
     st.markdown("### Machine Learning Models")
-
-    c1, c2, c3 = st.columns(3)
-
-    with c1:
-        st.info("🌳 Decision Tree")
-
-    with c2:
-        st.info("🌲 Random Forest")
-
-    with c3:
-        st.info("📈 Logistic Regression")
+    show_model_cards()
 
     st.markdown("### How It Works")
 
@@ -199,7 +226,7 @@ if page == "Dashboard":
     )
 
 # ==========================================
-# 7. WATER PREDICTION
+# 8. WATER PREDICTION
 # ==========================================
 
 elif page == "Water Prediction":
@@ -227,7 +254,6 @@ elif page == "Water Prediction":
         col1, col2, col3 = st.columns(3)
 
         with col1:
-
             ph = st.number_input(
                 "pH",
                 min_value=0.0,
@@ -249,7 +275,6 @@ elif page == "Water Prediction":
             )
 
         with col2:
-
             chloramines = st.number_input(
                 "Chloramines",
                 min_value=0.0,
@@ -269,7 +294,6 @@ elif page == "Water Prediction":
             )
 
         with col3:
-
             organic_carbon = st.number_input(
                 "Organic Carbon",
                 min_value=0.0,
@@ -300,9 +324,7 @@ elif page == "Water Prediction":
     if submitted:
 
         if not model_loaded:
-
             st.error("Unable to load the model files.")
-
             st.code(model_error)
 
         else:
@@ -333,13 +355,10 @@ elif page == "Water Prediction":
             )
 
             try:
-
                 model = models[selected_model]
-
                 prediction = model.predict(input_data)[0]
 
                 st.divider()
-
                 st.markdown("## Prediction Result")
 
                 st.markdown(
@@ -347,7 +366,6 @@ elif page == "Water Prediction":
                 )
 
                 if prediction == 1:
-
                     st.markdown(
                         """
                         <div class="result-success">
@@ -359,7 +377,6 @@ elif page == "Water Prediction":
                     )
 
                 elif prediction == 0:
-
                     st.markdown(
                         """
                         <div class="result-danger">
@@ -371,7 +388,6 @@ elif page == "Water Prediction":
                     )
 
                 else:
-
                     st.warning(
                         f"Unexpected prediction output: {prediction}"
                     )
@@ -382,11 +398,10 @@ elif page == "Water Prediction":
                 )
 
             except Exception as e:
-
                 st.error(f"Prediction Error: {e}")
 
 # ==========================================
-# 8. ABOUT PROJECT
+# 9. ABOUT PROJECT
 # ==========================================
 
 elif page == "About Project":
@@ -424,17 +439,7 @@ elif page == "About Project":
         st.info("📈 Seaborn")
 
     st.markdown("### Machine Learning Algorithms")
-
-    c1, c2, c3 = st.columns(3)
-
-    with c1:
-        st.info("🌳 Decision Tree")
-
-    with c2:
-        st.info("🌲 Random Forest")
-
-    with c3:
-        st.info("📈 Logistic Regression")
+    show_model_cards()
 
     st.markdown("### Water Quality Parameters")
 
@@ -464,7 +469,7 @@ elif page == "About Project":
     )
 
 # ==========================================
-# 9. FOOTER
+# 10. FOOTER
 # ==========================================
 
 st.markdown(
@@ -473,6 +478,10 @@ st.markdown(
         <h4>💧 AquaSense</h4>
         <p>Water Quality Prediction System</p>
         <p>Powered by Machine Learning</p>
+        <p>
+            Developed by
+            <b>Durga Prasad Annamdevula</b>
+        </p>
     </div>
     """,
     unsafe_allow_html=True
