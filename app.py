@@ -32,10 +32,11 @@ load_css()
 # 3. LOAD THREE ML MODELS
 # ==========================================
 
+
 @st.cache_resource
 def load_models():
     return {
-        "Decision Tree": joblib.load("decision_tree_model.pkl"),
+        "Decision Tree": joblib.load("best_water_quality_model.pkl"),
         "Random Forest": joblib.load("random_forest_model.pkl"),
         "Logistic Regression": joblib.load("logistic_regression_model.pkl")
     }
@@ -43,6 +44,7 @@ def load_models():
 try:
     models = load_models()
     model_loaded = True
+
 except Exception as e:
     models = {}
     model_loaded = False
