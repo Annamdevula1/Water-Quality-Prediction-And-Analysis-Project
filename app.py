@@ -98,18 +98,17 @@ with st.sidebar:
 # 5. MAIN HEADER
 # ==========================================
 
-st.markdown(
-    """
-    <div class="main-header">
+st.markdown("""  
+<div class="main-header">
 
-        <h1>💧 AquaSense</h1>
+ <h1>💧 AquaSense</h1>
 
-        <h2>Water Quality Prediction System</h2>
+ <h2>Water Quality Prediction System</h2>
 
-        <p>
+     <p>
             Intelligent Machine Learning Based
             Water Potability Analysis
-        </p>
+    </p>
 
     </div>
     """,
