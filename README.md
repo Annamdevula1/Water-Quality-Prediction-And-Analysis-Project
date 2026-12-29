@@ -36,9 +36,6 @@ This project predicts whether water is Potable or Non-Potable using Machine Lear
 ## Project Structure
 ```text
 Water_Quality_Project/
-├── app.py
-├── style.css
-├── requirements.txt
 ├── decision_tree_model.pkl
 ├── random_forest_model.pkl
 ├── logistic_regression_model.pkl
